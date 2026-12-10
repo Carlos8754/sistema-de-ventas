@@ -1,4 +1,4 @@
-import type { RequestHandler } from "express";
+﻿import type { RequestHandler } from "express";
 import { registerSchema } from "../validators/registerSchema.js";
 import { registerCustomer } from "../services/authService.js";
 import { loginSchema } from "../validators/loginSchema.js";
@@ -59,7 +59,7 @@ export const me: RequestHandler = async (_req, res) => {
     }
 
     res.status(200).json({
-        sucess: true,
+        success: true,
         data: user,
     });
 

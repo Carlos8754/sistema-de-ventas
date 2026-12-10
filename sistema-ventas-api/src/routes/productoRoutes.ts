@@ -1,27 +1,36 @@
-
-import { Router } from "express";
+﻿import { Router } from "express";
 
 import {
   obtenerProductos,
   obtenerProductoPorId,
+  crearProducto,
+  actualizarProducto,
+  obtenerCategorias,
   buscarImagenesProductoController,
   guardarImagenProducto,
   obtenerProductosSinImagen,
   buscarImagenesPendientes,
 } from "../controllers/productoController.js";
+import { authenticate } from "../middlewares/authenticate.js";
+import { requireAdmin } from "../middlewares/requireAdmin.js";
 
 const router = Router();
 
-// Productos
+// Productos (público)
 router.get("/", obtenerProductos);
-router.get("/sin-imagen", obtenerProductosSinImagen);
-router.get("/pendientes-imagenes", buscarImagenesPendientes);
+router.get("/categorias", obtenerCategorias);
+router.get("/sin-imagen", authenticate, requireAdmin, obtenerProductosSinImagen);
+router.get("/pendientes-imagenes", authenticate, requireAdmin, buscarImagenesPendientes);
 
-// Imágenes
-router.get("/:id/imagenes", buscarImagenesProductoController);
-router.put("/:id/imagen", guardarImagenProducto);
+// Crear / actualizar (solo admin)
+router.post("/", authenticate, requireAdmin, crearProducto);
+router.put("/:id", authenticate, requireAdmin, actualizarProducto);
 
-// Producto individual
+// Imágenes (solo admin)
+router.get("/:id/imagenes", authenticate, requireAdmin, buscarImagenesProductoController);
+router.put("/:id/imagen", authenticate, requireAdmin, guardarImagenProducto);
+
+// Producto individual (público)
 router.get("/:id", obtenerProductoPorId);
 
 export default router;

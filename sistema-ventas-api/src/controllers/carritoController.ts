@@ -1,5 +1,4 @@
-
-import type { RequestHandler } from "express";
+﻿import type { RequestHandler } from "express";
 import { prisma } from "../lib/prisma.js";
 import { AppError } from "../errors/AppError.js";
 
@@ -244,4 +243,3 @@ export const eliminarDelCarrito: RequestHandler = async (req, res) => {
     message: "Producto eliminado del carrito",
   });
 };
-
